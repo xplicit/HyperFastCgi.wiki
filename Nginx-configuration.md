@@ -1,0 +1,1 @@
+This page should contain examples of nginx configurations
