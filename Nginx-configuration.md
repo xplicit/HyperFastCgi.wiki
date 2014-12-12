@@ -48,4 +48,4 @@ If, for some reason, you do not want to reuse connections between Nginx and Hype
     }
 
 ### Contributors
-Cvetomir Todorov <cvetomir.todorov@gmail.com>
+Cvetomir Todorov
