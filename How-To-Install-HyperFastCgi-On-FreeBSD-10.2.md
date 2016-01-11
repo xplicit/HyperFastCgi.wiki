@@ -2,46 +2,46 @@
 * FreeBSD 10.2.
 * Mono.
 * Mono-basic (optional).
-* Libgdiplus (optional).
+* Libgdiplus.
 * Nginx.
 
 # Step 1 — Prepare Your Server
 
-## Update the Ports
+## Update Ports
     portsnap fetch extract update
 
-## Install the Git
+## Install Git
     cd /usr/ports/devel/git/
     make install
 
-## Install the GCC 
-Clang/LLVM is the system compiler on several platforms in FreeBSD 10.0 and later, and GCC is not installed by default.
+## Install GCC 
+Clang/LLVM is the system compiler on the several platforms in FreeBSD 10.0 and later, and GCC is not installed by default.
     
     cd /usr/ports/lang/gcc5/
     make config install clean
 
-## Add the alias GCC
+## Add GCC alias
     cd /usr/local/bin/gcc
     gcc-ar5*     gcc-nm5*     gcc-ranlib5* gcc5*        
     ln -s gcc5 gcc
 
-## Install the Automake 
+## Install Automake 
     cd /usr/ports/devel/automake/
     make config install clean
 
-# Step 2 — Install the HyperFastCgi
+# Step 2 — Install HyperFastCgi
     git clone https://github.com/xplicit/HyperFastCgi.git
     cd ./HyperFastCgi/
     ./autogen.sh --prefix=/usr/local
     gmake
     gmake install
 
-## Test the HyperFastCgi 
+## Test HyperFastCgi 
     hyperfastcgi4 --version
     HyperFastCgi.exe 0.4.4.0
     (c) Sergey Zhukov
 
-# Step 3 — Configure the HyperFastCgi
+# Step 3 — Configure HyperFastCgi
 
 Edit the configuration file <code>./HyperFastCgi/samples/server.config</code>:
 ```xml
@@ -78,7 +78,7 @@ Edit the configuration file <code>./HyperFastCgi/samples/server.config</code>:
 </configuration>
 ```
 
-# Step 4 — Configure the Nginx to Use our HyperFastCgi
+# Step 4 — Configure Nginx to Use HyperFastCgi
 
     upstream fastcgi_backend {
       #server unix:/tmp/my-web-app.socket;
@@ -120,12 +120,74 @@ Edit the configuration file <code>./HyperFastCgi/samples/server.config</code>:
     
     }
 
-# Step 5 — Run the HyperFastCgi
+# Step 5 — Run HyperFastCgi
 
+## Command line
     hyperfastcgi4 /config=/path/to/server.config /loglevels=All /printlog
 
 More details [here](https://github.com/xplicit/HyperFastCgi#run).
 
-# Appendix 1 Uninstall the HyperFastCgi
+## System start up scripts (<code>/usr/local/etc/rc.d</code>)
+```bash
+#!/bin/sh
+
+# PROVIDE: hyperfastcgi
+# REQUIRE: LOGIN nginx
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+DAEMON=/usr/local/bin/mono
+name=hyperfastcgi
+desc=hyperfastcgi
+
+rcvar="${name}_enable"
+stop_cmd="${name}_stop"
+start_cmd="${name}_start"
+start_precmd="${name}_prestart"
+command=$(which hyperfastcgi4)
+config="/path/to/server.config"
+logfile="/var/log/mono/hyperfastcgi.log"
+#Specifies what log levels to log. It can be any of the following values, or multiple if comma separated: Debug, Notice, Warning, Error, Standard (Notice,Warning,Error), All (Debug,Standard)
+loglevels=All
+hyperfastcgi_pid=$(ps auxf | grep HyperFastCgi.exe | grep -v grep | awk '{print $2}')
+
+hyperfastcgi_prestart()
+{
+        if [ -n "${hyperfastcgi_pid}" ]; then
+                echo "Hyperfastcgi is already running."
+                exit 0
+        fi
+}
+
+hyperfastcgi_start()
+{
+        echo "Starting hyperfastcgi."
+        ${command} /config=${config} /logfile=${logfile} /loglevels=${loglevels} &
+	echo "Hyperfastcgi started."
+}
+
+hyperfastcgi_stop()
+{
+	if [ -n "${hyperfastcgi_pid}" ]; then
+                echo "Stopping hyperfastcgi."
+                kill ${hyperfastcgi_pid}
+                echo "Hyperfastcgi stopped."
+        else
+                echo "Hyperfastcgi is not running."
+                exit 0
+        fi
+}
+
+load_rc_config $name
+run_rc_command "$1"
+```
+
+Add the following line in the <code>/etc/rc.conf</code>:
+    
+    hyperfastcgi_enable="YES"
+
+# Appendix 1 Uninstall HyperFastCgi
     cd ./HyperFastCgi/
     gmake uninstall
