@@ -127,7 +127,7 @@ Edit the configuration file <code>./HyperFastCgi/samples/server.config</code>:
 
 More details [here](https://github.com/xplicit/HyperFastCgi#run).
 
-## System start up scripts (<code>/usr/local/etc/rc.d</code>)
+## System startup script (<code>/usr/local/etc/rc.d</code>)
 ```bash
 #!/bin/sh
 
@@ -139,46 +139,15 @@ More details [here](https://github.com/xplicit/HyperFastCgi#run).
 
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 DAEMON=/usr/local/bin/mono
-name=hyperfastcgi
-desc=hyperfastcgi
-
+name="hyperfastcgi"
 rcvar="${name}_enable"
-stop_cmd="${name}_stop"
-start_cmd="${name}_start"
-start_precmd="${name}_prestart"
-command=$(which hyperfastcgi4)
+command="/usr/local/bin/hyperfastcgi4"
+procname="/usr/local/bin/mono"
 config="/path/to/server.config"
 logfile="/var/log/mono/hyperfastcgi.log"
 #Specifies what log levels to log. It can be any of the following values, or multiple if comma separated: Debug, Notice, Warning, Error, Standard (Notice,Warning,Error), All (Debug,Standard)
 loglevels=All
-hyperfastcgi_pid=$(ps auxf | grep HyperFastCgi.exe | grep -v grep | awk '{print $2}')
-
-hyperfastcgi_prestart()
-{
-        if [ -n "${hyperfastcgi_pid}" ]; then
-                echo "Hyperfastcgi is already running."
-                exit 0
-        fi
-}
-
-hyperfastcgi_start()
-{
-        echo "Starting hyperfastcgi."
-        ${command} /config=${config} /logfile=${logfile} /loglevels=${loglevels} &
-	echo "Hyperfastcgi started."
-}
-
-hyperfastcgi_stop()
-{
-	if [ -n "${hyperfastcgi_pid}" ]; then
-                echo "Stopping hyperfastcgi."
-                kill ${hyperfastcgi_pid}
-                echo "Hyperfastcgi stopped."
-        else
-                echo "Hyperfastcgi is not running."
-                exit 0
-        fi
-}
+command_args="/config=${config} /logfile=${logfile} /loglevels=${loglevels} >> $logfile &"
 
 load_rc_config $name
 run_rc_command "$1"
