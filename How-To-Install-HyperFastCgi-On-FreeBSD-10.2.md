@@ -29,6 +29,14 @@ Clang/LLVM is the system compiler on the several platforms in FreeBSD 10.0 and l
     cd /usr/ports/devel/automake/
     make config install clean
 
+## Install libtool 
+    cd /usr/ports/devel/libtool/
+    make install clean
+
+## Install libevent 
+    cd /usr/ports/devel/libevent2/
+    make config install clean
+
 # Step 2 — Install HyperFastCgi
     git clone https://github.com/xplicit/HyperFastCgi.git
     cd ./HyperFastCgi/
