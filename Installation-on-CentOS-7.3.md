@@ -18,7 +18,7 @@ Autosonf requires exactly dmcs, but there are only mcs, so do the link:
 sudo ln -s /usr/bin/mcs /usr/bin/dmcs
 ```
 
-# Install
+# Installation
 ```
 git clone https://github.com/xplicit/HyperFastCgi.git
 cd ./HyperFastCgi 
