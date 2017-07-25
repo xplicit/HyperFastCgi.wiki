@@ -8,7 +8,7 @@
 # Step 1 — Prepare Your Server
 
 ## Update Ports
-    portsnap fetch extract update
+    portsnap fetch update
 
 ## Install Git
     cd /usr/ports/devel/git/
