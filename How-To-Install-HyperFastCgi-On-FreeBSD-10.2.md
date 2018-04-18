@@ -51,7 +51,7 @@ Clang/LLVM is the system compiler on the several platforms in FreeBSD 10.0 and l
 
 # Step 3 — Configure HyperFastCgi
 
-Edit the configuration file <code>./HyperFastCgi/samples/server.config</code>:
+Move the simple configuration file <code>./HyperFastCgi/samples/server.config</code> to <code>/usr/local/etc/hyperfastcgi4/server.config<code> and edit:
 ```xml
 <configuration>
 	<server type="HyperFastCgi.ApplicationServers.SimpleApplicationServer">
@@ -147,14 +147,14 @@ More details [here](https://github.com/xplicit/HyperFastCgi#run).
 
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 DAEMON=/usr/local/bin/mono
-name="hyperfastcgi"
+name="hyperfastcgi4"
 rcvar="${name}_enable"
 command="/usr/local/bin/hyperfastcgi4"
 procname="/usr/local/bin/mono"
-config="/path/to/server.config"
-logfile="/var/log/mono/hyperfastcgi.log"
+config="/usr/local/etc/hyperfastcgi4/server.config"
+logfile="/var/log/hyperfastcgi4.log"
 #Specifies what log levels to log. It can be any of the following values, or multiple if comma separated: Debug, Notice, Warning, Error, Standard (Notice,Warning,Error), All (Debug,Standard)
-loglevels=All
+loglevels=Standard
 command_args="/config=${config} /logfile=${logfile} /loglevels=${loglevels} >> $logfile &"
 
 load_rc_config $name
@@ -163,7 +163,7 @@ run_rc_command "$1"
 
 Add the following line in the <code>/etc/rc.conf</code>:
     
-    hyperfastcgi_enable="YES"
+    hyperfastcgi4_enable="YES"
 
 # Appendix 1 Uninstall HyperFastCgi
     cd ./HyperFastCgi/
