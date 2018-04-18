@@ -11,9 +11,6 @@
 # Description:       Start HyperFastCgi with hosts
 ### END INIT INFO
 
-# Author: Pavel Kirichenko <pavel.l.kirichenko@ratord.ru>
-# This script was tested on Ubuntu 14.04.4.
-
 # Do NOT "set -e"
 
 # PATH should only include /usr/* if it runs after the mountnfs.sh script
@@ -21,15 +18,15 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 DESC=hyperfastcgi4
 NAME=hyperfastcgi4
 DAEMON=/usr/bin/hyperfastcgi4
-CONFIG="/path/to/server.config"
-LOGFILE="/var/log/mono/hyperfastcgi.log"
-#Specifies what log levels to log. It can be any of the following values, or multiple if comma separated: Debug, Notice, Warning, Error, Standard (Notice,Warning,Error), All (Debug,Standard)
-LOGLEVELS=All
+CONFIG="/etc/hyperfastcgi4/server.config"
+LOGFILE="/var/log/hyperfastcgi4.log"
+# Specifies what log levels to log. It can be any of the following values, or multiple if comma separated: Debug, Notice, Warning, Error, Standard (Notice,Warning,Error), All (Debug,Standard)
+LOGLEVELS=Standard
 DAEMON_ARGS="/config=$CONFIG /logfile=$LOGFILE /loglevels=$LOGLEVELS"
 PIDFILE=/var/run/$NAME.pid
 SCRIPTNAME=/etc/init.d/$NAME
-UID=1002	# webapp
-GID=1002	# webapp
+UID=	# system user
+GID=	# system user
 
 # Exit if the package is not installed
 [ -x "$DAEMON" ] || exit 0
