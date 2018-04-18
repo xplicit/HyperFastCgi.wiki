@@ -51,7 +51,7 @@ Clang/LLVM is the system compiler on the several platforms in FreeBSD 10.0 and l
 
 # Step 3 — Configure HyperFastCgi
 
-Move the simple configuration file <code>./HyperFastCgi/samples/server.config</code> to <code>/usr/local/etc/hyperfastcgi4/server.config<code> and edit:
+Move the simple configuration file <code>./HyperFastCgi/samples/server.config</code> to <code>/usr/local/etc/hyperfastcgi4/server.config</code> and edit:
 ```xml
 <configuration>
 	<server type="HyperFastCgi.ApplicationServers.SimpleApplicationServer">
