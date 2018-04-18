@@ -131,7 +131,7 @@ Move the simple configuration file <code>./HyperFastCgi/samples/server.config</c
 # Step 5 — Run HyperFastCgi
 
 ## Command line
-    hyperfastcgi4 /config=/path/to/server.config /loglevels=All /printlog
+    hyperfastcgi4 /config=/path/to/server.config /loglevels=Standard /printlog
 
 More details [here](https://github.com/xplicit/HyperFastCgi#run).
 
